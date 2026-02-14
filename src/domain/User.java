@@ -1,11 +1,13 @@
-package model;
+package domain;
 
-// пользователь системы - может голосовать и создавать опросы
+/**
+ * Пользователь системы — может голосовать и создавать опросы.
+ */
 public class User {
     private final String id;
     private String username;
-    private String password; // хранится хэш, но для простоты тут plaintext
-    private boolean canVote; // право голосовать (можно забанить например)
+    private String password;
+    private boolean canVote;
 
     public User(String id, String username, String password) {
         this.id = id;
@@ -44,6 +46,6 @@ public class User {
 
     @Override
     public String toString() {
-        return username;
+        return username + " (id=" + id + ")";
     }
 }

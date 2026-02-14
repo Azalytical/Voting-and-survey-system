@@ -1,10 +1,13 @@
 package observer;
 
-import model.Survey;
+import domain.Survey;
+
 import java.util.ArrayList;
 import java.util.List;
 
-// менеджер событий - хранит список подписчиков и рассылает им уведомления
+/**
+ * Паттерн Observer — менеджер событий, рассылает уведомления подписчикам.
+ */
 public class SurveyEventManager {
     private final List<SurveyObserver> observers = new ArrayList<>();
 

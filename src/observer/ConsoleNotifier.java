@@ -1,18 +1,20 @@
 package observer;
 
-import model.Survey;
+import domain.Survey;
 
-// уведомления в консоль - просто выводит что произошло
+/**
+ * Паттерн Observer — конкретный наблюдатель, выводит уведомления в консоль.
+ */
 public class ConsoleNotifier implements SurveyObserver {
 
     @Override
     public void onSurveyFinished(Survey survey) {
-        System.out.println("[Уведомление] Опрос \"" + survey.getQuestion() + "\" завершён!");
-        System.out.println("[Уведомление] Всего голосов: " + survey.getTotalVotes());
+        System.out.println("  [Уведомление] Опрос \"" + survey.getTitle() + "\" завершён!");
+        System.out.println("  [Уведомление] Всего голосов: " + survey.getTotalVotes());
     }
 
     @Override
     public void onVoteCast(Survey survey, String userId) {
-        System.out.println("[Уведомление] Новый голос в опросе \"" + survey.getQuestion() + "\"");
+        System.out.println("  [Уведомление] Новый голос в опросе \"" + survey.getTitle() + "\"");
     }
 }

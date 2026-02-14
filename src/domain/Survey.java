@@ -1,41 +1,55 @@
-package model;
+package domain;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-// опрос - главная сущность, содержит вопрос и варианты ответов
-public class Survey {
+/**
+ * Абстрактный базовый класс опроса.
+ * Демонстрирует: абстрактный класс, композицию (содержит SurveyOption и Category),
+ * наследование (SingleChoiceSurvey, MultipleChoiceSurvey).
+ *
+ * LSP: наследники полностью заменяют базовый класс.
+ */
+public abstract class Survey {
     private final String id;
-    private String question;
+    private String title;
     private String description;
-    private SurveyType type;
     private SurveyStatus status;
     private SurveyVisibility visibility;
-    private final String creatorId; // кто создал опрос
+    private final String creatorId;
     private LocalDateTime startDate;
     private LocalDateTime endDate;
-    private boolean allowChangeVote; // можно ли менять голос
+    private boolean allowChangeVote;
     private final List<SurveyOption> options;
+    private Category category;
 
-    public Survey(String id, String question, String description, String creatorId) {
+    protected Survey(String id, String title, String description, String creatorId) {
         this.id = id;
-        this.question = question;
+        this.title = title;
         this.description = description;
         this.creatorId = creatorId;
-        this.type = SurveyType.SINGLE_CHOICE;
         this.status = SurveyStatus.PENDING;
         this.visibility = SurveyVisibility.PUBLIC;
         this.allowChangeVote = false;
         this.options = new ArrayList<>();
     }
 
-    // добавить вариант ответа
+    /**
+     * Возвращает название типа опроса для отображения.
+     */
+    public abstract String getTypeName();
+
+    /**
+     * Возвращает true, если опрос допускает множественный выбор.
+     */
+    public abstract boolean isMultipleChoice();
+
     public void addOption(SurveyOption option) {
         options.add(option);
     }
 
-    // удалить вариант (пока опрос не начался)
     public boolean removeOption(String optionId) {
         if (status != SurveyStatus.PENDING) {
             return false;
@@ -43,7 +57,6 @@ public class Survey {
         return options.removeIf(o -> o.getId().equals(optionId));
     }
 
-    // получить общее кол-во голосов
     public int getTotalVotes() {
         int total = 0;
         for (SurveyOption opt : options) {
@@ -52,30 +65,28 @@ public class Survey {
         return total;
     }
 
-    // проверить не истёк ли срок
     public boolean isExpired() {
         if (endDate == null) return false;
         return LocalDateTime.now().isAfter(endDate);
     }
 
-    // проверить начался ли уже опрос
     public boolean isStarted() {
-        if (startDate == null) return true; // если дата не задана - считаем что уже начался
+        if (startDate == null) return true;
         return LocalDateTime.now().isAfter(startDate);
     }
 
-    // -- геттеры/сеттеры --
+    // -- геттеры / сеттеры --
 
     public String getId() {
         return id;
     }
 
-    public String getQuestion() {
-        return question;
+    public String getTitle() {
+        return title;
     }
 
-    public void setQuestion(String question) {
-        this.question = question;
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public String getDescription() {
@@ -84,14 +95,6 @@ public class Survey {
 
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public SurveyType getType() {
-        return type;
-    }
-
-    public void setType(SurveyType type) {
-        this.type = type;
     }
 
     public SurveyStatus getStatus() {
@@ -139,11 +142,19 @@ public class Survey {
     }
 
     public List<SurveyOption> getOptions() {
-        return options;
+        return Collections.unmodifiableList(options);
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     @Override
     public String toString() {
-        return "[" + id + "] " + question + " (" + status + ", " + type + ")";
+        return "[" + id + "] " + title + " (" + status + ", " + getTypeName() + ")";
     }
 }

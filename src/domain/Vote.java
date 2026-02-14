@@ -1,8 +1,10 @@
-package model;
+package domain;
 
 import java.time.LocalDateTime;
 
-// голос - факт того что юзер выбрал вариант
+/**
+ * Голос — факт того, что пользователь выбрал вариант ответа в опросе.
+ */
 public class Vote {
     private final String id;
     private final String userId;

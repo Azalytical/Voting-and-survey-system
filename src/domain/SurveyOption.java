@@ -1,10 +1,13 @@
-package model;
+package domain;
 
-// вариант ответа в опросе
+/**
+ * Вариант ответа в опросе.
+ * Демонстрирует композицию — Survey содержит список SurveyOption.
+ */
 public class SurveyOption {
     private final String id;
     private String text;
-    private int voteCount; // счётчик голосов для быстрого доступа
+    private int voteCount;
 
     public SurveyOption(String id, String text) {
         this.id = id;
@@ -28,12 +31,10 @@ public class SurveyOption {
         return voteCount;
     }
 
-    // прибавить голос
     public void incrementVotes() {
         this.voteCount++;
     }
 
-    // убрать голос (если разрешена отмена)
     public void decrementVotes() {
         if (this.voteCount > 0) {
             this.voteCount--;

@@ -1,15 +1,17 @@
 package strategy;
 
-import model.Survey;
-import model.SurveyOption;
+import domain.Survey;
+import domain.SurveyOption;
 
-// стратегия с процентами - показывает сколько % набрал каждый вариант
+/**
+ * Паттерн Strategy — процентный подсчёт с визуальным графиком.
+ */
 public class PercentageResultStrategy implements ResultStrategy {
 
     @Override
     public String calculateResults(Survey survey) {
         StringBuilder sb = new StringBuilder();
-        sb.append("=== Результаты: ").append(survey.getQuestion()).append(" ===\n");
+        sb.append("=== Результаты: ").append(survey.getTitle()).append(" ===\n");
 
         int totalVotes = survey.getTotalVotes();
         if (totalVotes == 0) {
@@ -19,11 +21,10 @@ public class PercentageResultStrategy implements ResultStrategy {
 
         for (SurveyOption opt : survey.getOptions()) {
             double percent = (opt.getVoteCount() * 100.0) / totalVotes;
-            // рисуем простой прогресс-бар
-            int barLen = (int) (percent / 5); // каждые 5% = один символ
+            int barLen = (int) (percent / 5);
             StringBuilder bar = new StringBuilder("[");
             for (int i = 0; i < 20; i++) {
-                bar.append(i < barLen ? "█" : "░");
+                bar.append(i < barLen ? "#" : ".");
             }
             bar.append("]");
 

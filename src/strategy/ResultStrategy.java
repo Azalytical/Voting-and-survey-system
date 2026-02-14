@@ -1,14 +1,12 @@
 package strategy;
 
-import model.Survey;
+import domain.Survey;
 
-// интерфейс стратегии подсчёта результатов
-// разные опросы могут считать по-разному
+/**
+ * Паттерн Strategy — интерфейс стратегии подсчёта результатов опроса.
+ * ISP: узкий интерфейс с единственной ответственностью.
+ */
 public interface ResultStrategy {
-
-    // подсчитать и вернуть строку с результатами
     String calculateResults(Survey survey);
-
-    // название стратегии для отображения
     String getName();
 }

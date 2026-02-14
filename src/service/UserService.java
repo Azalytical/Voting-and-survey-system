@@ -1,35 +1,59 @@
 package service;
 
-import model.User;
-import storage.DataStore;
+import domain.User;
+import exception.EntityNotFoundException;
+import repository.UserRepository;
 
 import java.util.List;
 
-// сервис для работы с пользователями
+/**
+ * Сервис управления пользователями.
+ * SRP: отвечает только за операции с пользователями (CRUD, права).
+ * DIP: зависит от интерфейса UserRepository.
+ */
 public class UserService {
-    private final DataStore dataStore;
+    private final UserRepository userRepository;
 
-    public UserService(DataStore dataStore) {
-        this.dataStore = dataStore;
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
 
     public User getById(String id) {
-        return dataStore.getUserById(id);
+        User user = userRepository.findById(id);
+        if (user == null) {
+            throw new EntityNotFoundException("Пользователь с id=" + id + " не найден.");
+        }
+        return user;
     }
 
     public User getByUsername(String username) {
-        return dataStore.getUserByUsername(username);
+        User user = userRepository.findByUsername(username);
+        if (user == null) {
+            throw new EntityNotFoundException("Пользователь '" + username + "' не найден.");
+        }
+        return user;
     }
 
     public List<User> getAll() {
-        return dataStore.getAllUsers();
+        return userRepository.findAll();
     }
 
-    // забанить/разбанить право голосовать
+    public void updateUsername(String userId, String newUsername) {
+        User user = getById(userId);
+        user.setUsername(newUsername);
+        userRepository.update(user);
+    }
+
     public void setVotingRight(String userId, boolean canVote) {
-        User user = dataStore.getUserById(userId);
-        if (user != null) {
-            user.setCanVote(canVote);
+        User user = getById(userId);
+        user.setCanVote(canVote);
+        userRepository.update(user);
+    }
+
+    public boolean deleteUser(String userId) {
+        if (userRepository.findById(userId) == null) {
+            throw new EntityNotFoundException("Пользователь с id=" + userId + " не найден.");
         }
+        return userRepository.delete(userId);
     }
 }

@@ -1,15 +1,17 @@
 package strategy;
 
-import model.Survey;
-import model.SurveyOption;
+import domain.Survey;
+import domain.SurveyOption;
 
-// простая стратегия - кто набрал больше голосов, тот и победил
+/**
+ * Паттерн Strategy — простой подсчёт: показывает количество голосов и лидера.
+ */
 public class SimpleResultStrategy implements ResultStrategy {
 
     @Override
     public String calculateResults(Survey survey) {
         StringBuilder sb = new StringBuilder();
-        sb.append("=== Результаты: ").append(survey.getQuestion()).append(" ===\n");
+        sb.append("=== Результаты: ").append(survey.getTitle()).append(" ===\n");
 
         int totalVotes = survey.getTotalVotes();
         if (totalVotes == 0) {
@@ -17,7 +19,6 @@ public class SimpleResultStrategy implements ResultStrategy {
             return sb.toString();
         }
 
-        // находим победителя
         SurveyOption winner = null;
         for (SurveyOption opt : survey.getOptions()) {
             if (winner == null || opt.getVoteCount() > winner.getVoteCount()) {

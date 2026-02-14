@@ -1,13 +1,11 @@
 package observer;
 
-import model.Survey;
+import domain.Survey;
 
-// наблюдатель за событиями опроса
+/**
+ * Паттерн Observer — интерфейс наблюдателя за событиями опроса.
+ */
 public interface SurveyObserver {
-
-    // вызывается когда опрос завершён
     void onSurveyFinished(Survey survey);
-
-    // вызывается когда кто-то проголосовал
     void onVoteCast(Survey survey, String userId);
 }
